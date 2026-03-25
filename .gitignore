@@ -1,0 +1,16 @@
+lifebalance.db
+*.db
+*.exe
+*.exe~
+*.dll
+*.so
+*.so.*
+*.dylib
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.env
+dist/

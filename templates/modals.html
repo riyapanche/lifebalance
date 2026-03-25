@@ -1,0 +1,186 @@
+{{ define "modals.html" }}
+<!-- Add Goal Modal -->
+<div id="addGoalModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+	<div class="rounded-lg shadow-lg p-6 w-96" style="background-color: #FFFFFF;">
+		<h2 class="text-2xl font-bold mb-4" style="color: #1F1F1F;">Add New Goal</h2>
+		<form id="addGoalForm" onsubmit="submitGoal(event)">
+			<div class="mb-4">
+				<label for="goalTitle" class="block font-medium mb-2" style="color: #1F1F1F;">Goal Title</label>
+				<input type="text" id="goalTitle" name="title" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required>
+			</div>
+			<div class="mb-4">
+				<label for="goalDesc" class="block font-medium mb-2" style="color: #1F1F1F;">Description</label>
+				<textarea id="goalDesc" name="description" rows="3" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;"></textarea>
+			</div>
+			<div class="mb-4">
+				<label for="goalPriority" class="block font-medium mb-2" style="color: #1F1F1F;">Priority (1-10)</label>
+				<input type="number" id="goalPriority" name="priority" min="1" max="10" value="5" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required>
+			</div>
+			<div class="flex gap-3">
+				<button type="button" onclick="closeModal('addGoalModal')" class="flex-1 font-bold py-2 px-4 rounded" style="background-color: #E9D5FF; color: #1F1F1F;">Cancel</button>
+				<button type="submit" class="flex-1 text-white font-bold py-2 px-4 rounded" style="background-color: #7C3AED;">Add Goal</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<!-- Edit Goal Modal -->
+<div id="editGoalModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+	<div class="rounded-lg shadow-lg p-6 w-96" style="background-color: #FFFFFF;">
+		<h2 class="text-2xl font-bold mb-4" style="color: #1F1F1F;">Edit Goal</h2>
+		<form id="editGoalForm" onsubmit="submitEditGoal(event)">
+			<input type="hidden" id="editGoalId" name="goalId">
+			<div class="mb-4">
+				<label for="editGoalTitle" class="block font-medium mb-2" style="color: #1F1F1F;">Goal Title</label>
+				<input type="text" id="editGoalTitle" name="title" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required>
+			</div>
+			<div class="mb-4">
+				<label for="editGoalDesc" class="block font-medium mb-2" style="color: #1F1F1F;">Description</label>
+				<textarea id="editGoalDesc" name="description" rows="3" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;"></textarea>
+			</div>
+			<div class="mb-4">
+				<label for="editGoalPriority" class="block font-medium mb-2" style="color: #1F1F1F;">Priority (1-10)</label>
+				<input type="number" id="editGoalPriority" name="priority" min="1" max="10" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required>
+			</div>
+			<div class="flex gap-3">
+				<button type="button" onclick="closeModal('editGoalModal')" class="flex-1 font-bold py-2 px-4 rounded" style="background-color: #E9D5FF; color: #1F1F1F;">Cancel</button>
+				<button type="submit" class="flex-1 text-white font-bold py-2 px-4 rounded" style="background-color: #7C3AED;">Save Changes</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<!-- Add Sub-Goal Modal -->
+<div id="addSubGoalModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+	<div class="rounded-lg shadow-lg p-6 w-96" style="background-color: #FFFFFF;">
+		<h2 class="text-2xl font-bold mb-4" style="color: #1F1F1F;">Add Sub-Goal</h2>
+		<form id="addSubGoalForm" onsubmit="submitSubGoal(event)">
+			<input type="hidden" id="subGoalGoalId" name="goalId">
+			<div class="mb-4">
+				<label for="subGoalTitle" class="block font-medium mb-2" style="color: #1F1F1F;">Sub-Goal Title</label>
+				<input type="text" id="subGoalTitle" name="title" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required>
+			</div>
+			<div class="mb-4">
+				<label for="subGoalDesc" class="block font-medium mb-2" style="color: #1F1F1F;">Description</label>
+				<textarea id="subGoalDesc" name="description" rows="3" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;"></textarea>
+			</div>
+			<div class="flex gap-3">
+				<button type="button" onclick="closeModal('addSubGoalModal')" class="flex-1 font-bold py-2 px-4 rounded" style="background-color: #E9D5FF; color: #1F1F1F;">Cancel</button>
+				<button type="submit" class="flex-1 text-white font-bold py-2 px-4 rounded" style="background-color: #7C3AED;">Add Sub-Goal</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<!-- Edit Sub-Goal Modal -->
+<div id="editSubGoalModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+	<div class="rounded-lg shadow-lg p-6 w-96" style="background-color: #FFFFFF;">
+		<h2 class="text-2xl font-bold mb-4" style="color: #1F1F1F;">Edit Sub-Goal</h2>
+		<form id="editSubGoalForm" onsubmit="submitEditSubGoal(event)">
+			<input type="hidden" id="editSubGoalId" name="subGoalId">
+			<div class="mb-4">
+				<label for="editSubGoalTitle" class="block font-medium mb-2" style="color: #1F1F1F;">Sub-Goal Title</label>
+				<input type="text" id="editSubGoalTitle" name="title" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required>
+			</div>
+			<div class="mb-4">
+				<label for="editSubGoalDesc" class="block font-medium mb-2" style="color: #1F1F1F;">Description</label>
+				<textarea id="editSubGoalDesc" name="description" rows="3" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;"></textarea>
+			</div>
+			<div class="flex gap-3">
+				<button type="button" onclick="closeModal('editSubGoalModal')" class="flex-1 font-bold py-2 px-4 rounded" style="background-color: #E9D5FF; color: #1F1F1F;">Cancel</button>
+				<button type="submit" class="flex-1 text-white font-bold py-2 px-4 rounded" style="background-color: #7C3AED;">Save Changes</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<!-- Add Task Modal -->
+<div id="addTaskModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+	<div class="rounded-lg shadow-lg p-6 w-96" style="background-color: #FFFFFF;">
+		<h2 class="text-2xl font-bold mb-4" style="color: #1F1F1F;">Add New Task</h2>
+		<form id="addTaskForm" onsubmit="submitTask(event)">
+			<div class="mb-4">
+				<label for="taskTitle" class="block font-medium mb-2" style="color: #1F1F1F;">Task Title</label>
+				<input type="text" id="taskTitle" name="title" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required>
+			</div>
+			<div class="mb-4">
+				<label for="taskGoal" class="block font-medium mb-2" style="color: #1F1F1F;">Goal</label>
+				<select id="taskGoal" name="goalId" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required onchange="handleGoalChange()">
+					<option value="">Select a goal...</option>
+					{{ range .Goals }}
+					<option value="{{ .ID }}">{{ .Title }}</option>
+					{{ end }}
+					<option value="__create_new__">+ Create new goal</option>
+				</select>
+			</div>
+			<!-- Inline Goal Creation Section (Hidden by default) -->
+			<div id="createGoalSection" class="mb-4 hidden p-4 rounded-lg border-l-4" style="background-color: #F3E8FF; border-color: #7C3AED;">
+				<label for="newGoalTitle" class="block font-medium mb-2" style="color: #1F1F1F;">New Goal Title</label>
+				<input type="text" id="newGoalTitle" class="w-full px-3 py-2 border rounded mb-2" style="border-color: #D8D0E8; background-color: #FFFFFF; color: #1F1F1F;" placeholder="Enter goal name...">
+				<div class="flex gap-2">
+					<button type="button" onclick="createGoalFromTaskModal()" class="flex-1 text-white font-bold py-1 px-2 rounded text-sm" style="background-color: #10B981;">Create & Select</button>
+					<button type="button" onclick="cancelCreateGoal()" class="flex-1 font-bold py-1 px-2 rounded text-sm" style="background-color: #E9D5FF; color: #1F1F1F;">Cancel</button>
+				</div>
+			</div>
+			<div class="mb-4">
+				<label for="taskImportance" class="block font-medium mb-2" style="color: #1F1F1F;">Importance</label>
+				<select id="taskImportance" name="importance" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required>
+					<option value="low">Low</option>
+					<option value="medium" selected>Medium</option>
+					<option value="high">High</option>
+				</select>
+			</div>
+			<div class="mb-4">
+				<label for="taskDueDate" class="block font-medium mb-2" style="color: #1F1F1F;">Due Date (Optional)</label>
+				<input type="date" id="taskDueDate" name="dueDate" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;">
+			</div>
+			<div class="flex gap-3">
+				<button type="button" onclick="closeModal('addTaskModal')" class="flex-1 font-bold py-2 px-4 rounded" style="background-color: #E9D5FF; color: #1F1F1F;">Cancel</button>
+				<button type="submit" class="flex-1 text-white font-bold py-2 px-4 rounded" style="background-color: #7C3AED;">Add Task</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<!-- Edit Task Modal -->
+<div id="editTaskModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+	<div class="rounded-lg shadow-lg p-6 w-96" style="background-color: #FFFFFF;">
+		<h2 class="text-2xl font-bold mb-4" style="color: #1F1F1F;">Edit Task</h2>
+		<form id="editTaskForm" onsubmit="submitEditTask(event)">
+			<input type="hidden" id="editTaskId" name="taskId">
+			<div class="mb-4">
+				<label for="editTaskTitle" class="block font-medium mb-2" style="color: #1F1F1F;">Task Title</label>
+				<input type="text" id="editTaskTitle" name="title" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required>
+			</div>
+			<div class="mb-4">
+				<label for="editTaskImportance" class="block font-medium mb-2" style="color: #1F1F1F;">Importance</label>
+				<select id="editTaskImportance" name="importance" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;" required>
+					<option value="low">Low</option>
+					<option value="medium">Medium</option>
+					<option value="high">High</option>
+				</select>
+			</div>
+			<div class="mb-4">
+				<label for="editTaskDueDate" class="block font-medium mb-2" style="color: #1F1F1F;">Due Date (Optional)</label>
+				<input type="date" id="editTaskDueDate" name="dueDate" class="w-full px-3 py-2 border rounded" style="border-color: #D8D0E8; background-color: #F5F3FF; color: #1F1F1F;">
+			</div>
+			<div class="flex gap-3">
+				<button type="button" onclick="closeModal('editTaskModal')" class="flex-1 font-bold py-2 px-4 rounded" style="background-color: #E9D5FF; color: #1F1F1F;">Cancel</button>
+				<button type="submit" class="flex-1 text-white font-bold py-2 px-4 rounded" style="background-color: #7C3AED;">Save Changes</button>
+			</div>
+		</form>
+	</div>
+</div>
+
+<!-- Confirmation Dialog -->
+<div id="confirmationModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+	<div class="rounded-lg shadow-lg p-6 w-96" style="background-color: #FFFFFF;">
+		<h2 class="text-2xl font-bold mb-2" style="color: #1F1F1F;">Confirm Delete</h2>
+		<p id="confirmationMessage" class="mb-6" style="color: #4B5563;"></p>
+		<div class="flex gap-3">
+			<button type="button" onclick="closeModal('confirmationModal')" class="flex-1 font-bold py-2 px-4 rounded" style="background-color: #E9D5FF; color: #1F1F1F;">Cancel</button>
+			<button type="button" id="confirmDeleteBtn" onclick="confirmDelete()" class="flex-1 text-white font-bold py-2 px-4 rounded" style="background-color: #EF4444;">Delete</button>
+		</div>
+	</div>
+</div>
+{{ end }}

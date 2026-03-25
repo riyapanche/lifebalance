@@ -1,0 +1,97 @@
+/* Custom scrollbar */
+::-webkit-scrollbar {
+	width: 8px;
+	height: 8px;
+}
+
+::-webkit-scrollbar-track {
+	background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+	background: #888;
+	border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+	background: #555;
+}
+
+/* Dark mode scrollbar */
+@media (prefers-color-scheme: dark) {
+	::-webkit-scrollbar-track {
+		background: #1f2937;
+	}
+
+	::-webkit-scrollbar-thumb {
+		background: #6b7280;
+	}
+
+	::-webkit-scrollbar-thumb:hover {
+		background: #9ca3af;
+	}
+}
+
+/* Animations */
+@keyframes slideIn {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+	to {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+.goal-item, .sub-goal-item, .task-item {
+	animation: slideIn 0.2s ease-out;
+}
+
+/* Tree toggle icons */
+.toggle-icon {
+	display: inline-block;
+	transition: transform 0.2s ease;
+	font-size: 0.75rem;
+}
+
+.toggle-btn:not(.expanded) .toggle-icon {
+	transform: rotate(0deg);
+}
+
+.toggle-btn.expanded .toggle-icon {
+	transform: rotate(90deg);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+	.flex {
+		flex-direction: column;
+	}
+
+	aside {
+		width: 100%;
+		border-right: none;
+		border-bottom: 1px solid #e5e7eb;
+		max-height: 40vh;
+	}
+
+	main {
+		width: 100%;
+	}
+}
+
+/* Task row hover effect */
+.task-row {
+	transition: all 0.2s ease;
+}
+
+.task-row:hover {
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Chart container */
+#balanceChart {
+	max-width: 100%;
+	height: auto;
+}
